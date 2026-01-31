@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import userModel from "../models/userModels.js";
+import transporter from "../config/nodemailer.js";
 
 export const register = async (req, res) => {
   const { name, email, password } = req.body;
@@ -32,7 +33,17 @@ export const register = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    return res.json({ succss: true });
+    // Sending welcome email
+    const mailOptions = {
+      from: process.env.SENDER_EMAIL,
+      to: email,
+      subject: "Welcome to Present",
+      text: `Welcome to present website. Your account has been created with email id:${email}`,
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    return res.json({ success: true });
   } catch (error) {
     res.json({ success: false, message: error.message });
   }
