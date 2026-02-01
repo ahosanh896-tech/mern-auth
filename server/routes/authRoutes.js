@@ -5,6 +5,7 @@ import {
   register,
   sendVerifyOtp,
   verifyEmail,
+  isAuthenticated,
 } from "../controllers/authController.js";
 import userAuth from "../middleware/userAuth.js";
 
@@ -19,5 +20,8 @@ authRouter.post("/send-verify-otp", userAuth, sendVerifyOtp);
 
 // use userAuth for Match OTP to the correct user and Mark that user as verified
 authRouter.post("/verify-account", userAuth, verifyEmail);
+
+//Check if user is authenticated using the middleware
+authRouter.post("/is-auth", userAuth, isAuthenticated);
 
 export default authRouter;
