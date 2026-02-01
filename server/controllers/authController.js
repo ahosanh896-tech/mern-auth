@@ -22,6 +22,7 @@ export const register = async (req, res) => {
     const user = new userModel({ name, email, password: hashedPassword });
     await user.save();
 
+    // creating token or userId
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
       expiresIn: "7d",
     });
@@ -83,7 +84,7 @@ export const login = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    return res.json({ succss: true });
+    return res.json({ success: true });
   } catch (error) {
     return res.json({ success: false, message: error.message });
   }
@@ -104,7 +105,6 @@ export const logout = async (req, res) => {
 };
 
 // Send Verification OTP to the User's email
-
 export const sendVerifyOtp = async (req, res) => {
   try {
     const { userId } = req.body;
