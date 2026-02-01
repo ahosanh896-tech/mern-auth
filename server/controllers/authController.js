@@ -116,7 +116,7 @@ export const sendVerifyOtp = async (req, res) => {
       return res.json({ success: false, message: "Account Already verified" });
     }
 
-    //If not verify
+    //If not verify then Create one OTP and send
     const otp = String(Math.floor(100000 + Math.random() * 900000));
 
     user.verifyOtp = otp;
@@ -178,5 +178,40 @@ export const isAuthenticated = async (req, res) => {
     return res.json({ success: true });
   } catch (error) {
     res.json({ success: false, message: error.message });
+  }
+};
+
+//Send Password Reset OTP
+export const sendResetOpt = async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.json({ success: false, message: "Email is required" });
+  }
+
+  try {
+    if (!user) {
+      return res.json({ success: false, message: "User not found" });
+    }
+    //Creatin reset OTP for password reset
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+    user.resetOtp = otp;
+    //set expire date 15 min
+    user.resetOtpExpireAt = Date.now() + 15 * 60 * 1000;
+
+    await user.save();
+    const mailOptions = {
+      from: process.env.SENDER_EMAIL,
+      to: user.email,
+      subject: "Password Reset OTP",
+      text: `Your OTP for resetting your password is ${otp}. Use this OTP to proceed with resetting your password`,
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    return res.json({ success: true, message: "OTP sent to your email" });
+  } catch (error) {
+    return res.json({ success: false, message: error.message });
   }
 };
