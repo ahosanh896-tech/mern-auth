@@ -6,6 +6,8 @@ import {
   sendVerifyOtp,
   verifyEmail,
   isAuthenticated,
+  sendResetOtp,
+  resetPassword,
 } from "../controllers/authController.js";
 import userAuth from "../middleware/userAuth.js";
 
@@ -23,5 +25,11 @@ authRouter.post("/verify-account", userAuth, verifyEmail);
 
 //Check if user is authenticated using the middleware
 authRouter.post("/is-auth", userAuth, isAuthenticated);
+
+//Send new OTP for reset Password
+authRouter.post("/send-reset-otp", sendResetOtp);
+
+//set new Password
+authRouter.post("/reset-password", resetPassword);
 
 export default authRouter;
