@@ -158,7 +158,7 @@ export const verifyEmail = async (req, res) => {
 
     //expire date check or validate check
     if (user.verifyOtpExpireAt < Date.now()) {
-      return res.json({ success: false, messgae: "OTP Expired" });
+      return res.json({ success: false, message: "OTP Expired" });
     }
 
     user.isAccountVerified = true;
@@ -175,7 +175,7 @@ export const verifyEmail = async (req, res) => {
 //Check if user is authenticated
 export const isAuthenticated = async (req, res) => {
   try {
-    return res.json({ success: true });
+    return res.json({ success: true, user: req.user });
   } catch (error) {
     res.json({ success: false, message: error.message });
   }
@@ -190,6 +190,8 @@ export const sendResetOtp = async (req, res) => {
   }
 
   try {
+    const user = await userModel.findOne({ email });
+
     if (!user) {
       return res.json({ success: false, message: "User not found" });
     }
