@@ -13,7 +13,7 @@ const userAuth = async (req, res, next) => {
 
     // set userId = tokenDecode.id
     if (tokenDecode.id) {
-      req.body.userId = tokenDecode.id;
+      req.user = { userId: tokenDecode.id };
     } else {
       return res.json({
         success: false,

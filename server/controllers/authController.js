@@ -107,7 +107,7 @@ export const logout = async (req, res) => {
 // Send Verification OTP to the User's email
 export const sendVerifyOtp = async (req, res) => {
   try {
-    const { userId } = req.body;
+    const { userId } = req.user;
 
     const user = await userModel.findById(userId);
 
@@ -139,7 +139,8 @@ export const sendVerifyOtp = async (req, res) => {
 
 // verify the Email using Otp
 export const verifyEmail = async (req, res) => {
-  const { userId, otp } = req.body;
+  const { userId } = req.user;
+  const { otp } = req.body;
 
   if (!userId || !otp) {
     return res.json({ success: false, message: "Missing Details" });

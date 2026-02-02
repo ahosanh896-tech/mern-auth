@@ -1,8 +1,8 @@
-import userModel from "../models/userModels";
+import userModel from "../models/userModels.js";
 
 export const getUserData = async (req, res) => {
   try {
-    const { userId } = req.body;
+    const { userId } = req.user;
 
     const user = await userModel.findById(userId);
 
