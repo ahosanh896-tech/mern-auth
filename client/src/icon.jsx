@@ -1,22 +1,44 @@
-export function AppLogo({ size = 24, className, color = "black" }) {
+export function AppLogo({
+  size = 24,
+  className,
+  color = "currentColor",
+  textColor = color,
+}) {
   return (
     <svg
       className={className}
-      width={size}
-      height={size}
-      viewBox="0 0 200 200"
+      width={size * 5}
+      height={size * 1.4}
+      viewBox="0 0 500 200"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Keyra logo"
+      preserveAspectRatio="xMinYMid meet"
     >
+      {/* Icon */}
       <path
         d="M100 10
-       C70 40, 50 70, 50 110
-       C50 155, 80 185, 100 185
-       C130 185, 160 155, 160 115
-       C160 85, 140 60, 120 45
-       C130 70, 115 85, 95 80
-       C85 75, 85 55, 100 10 Z"
+           C70 40, 50 70, 50 110
+           C50 155, 80 185, 100 185
+           C130 185, 160 155, 160 115
+           C160 85, 140 60, 120 45
+           C130 70, 115 85, 95 80
+           C85 75, 85 55, 100 10 Z"
         fill={color}
       />
+
+      {/* Text */}
+      <text
+        x="190"
+        y="140"
+        fontSize="140"
+        fontWeight="800"
+        fontFamily="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+        fill={textColor}
+        letterSpacing="1"
+      >
+        Keyra
+      </text>
     </svg>
   );
 }
