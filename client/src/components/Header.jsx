@@ -20,7 +20,7 @@ const Header = () => {
         running in no time!
       </p>
 
-      <button className="border border-gray-500 rounded-full px-8 py-2.5 hover:bg-gray-100 transition-all">
+      <button className="border border-gray-500 rounded-full px-8 py-2.5 hover:bg-gray-100 transition-all cursor-pointer">
         Get Started
       </button>
     </div>

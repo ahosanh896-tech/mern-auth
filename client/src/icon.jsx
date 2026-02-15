@@ -58,7 +58,7 @@ export function ArrowIcon({ size = 24, className, color = "black" }) {
   );
 }
 
-export function ShildLock({ size = 24, className, color = "black" }) {
+export function ShildLock({ size = 24, className }) {
   return (
     <svg
       className={className}
@@ -66,14 +66,14 @@ export function ShildLock({ size = 24, className, color = "black" }) {
       height={size}
       viewBox="0 -960 960 960"
       width={size}
-      fill={color}
+      fill="currentColor"
     >
-      <path d="M480-80q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Zm-80 160h160q17 0 28.5-11.5T600-360v-120q0-17-11.5-28.5T560-520v-40q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560v40q-17 0-28.5 11.5T360-480v120q0 17 11.5 28.5T400-320Zm40-200v-40q0-17 11.5-28.5T480-600q17 0 28.5 11.5T520-560v40h-80Z" />
+      <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z" />
     </svg>
   );
 }
 
-export function Mail({ size = 24, className, color = "#e3e3e3" }) {
+export function Mail({ size = 24, className }) {
   return (
     <svg
       className={className}
@@ -81,14 +81,14 @@ export function Mail({ size = 24, className, color = "#e3e3e3" }) {
       height={size}
       viewBox="0 -960 960 960"
       width={size}
-      fill={color}
+      fill="currentColor"
     >
       <path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
     </svg>
   );
 }
 
-export function Person({ size = 24, className, color = "#e3e3e3" }) {
+export function Person({ size = 24, className }) {
   return (
     <svg
       className={className}
@@ -96,7 +96,7 @@ export function Person({ size = 24, className, color = "#e3e3e3" }) {
       height={size}
       viewBox="0 -960 960 960"
       width={size}
-      fill={color}
+      fill="currentColor"
     >
       <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z" />
     </svg>
