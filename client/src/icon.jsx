@@ -3,9 +3,11 @@ export function AppLogo({
   className,
   color = "currentColor",
   textColor = color,
+  ...props
 }) {
   return (
     <svg
+      {...props}
       className={className}
       width={size * 5}
       height={size * 1.4}

@@ -1,12 +1,23 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { AppLogo, Person, Mail, ShildLock } from "../Icon";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const navigate = useNavigate();
+
   const [state, setState] = useState("Sign Up");
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   return (
     <div className="flex items-center justify-center min-h-screen px-6 sm:px-0 bg-gradient-to-br from-blue-200 to-purple-400">
-      <AppLogo className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer " />
+      {/* app logo */}
+      <AppLogo
+        onClick={() => navigate("/")}
+        className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer "
+      />
 
       <div className="bg-slate-900 p-10 rounded-lg shadow-lg w-full sm:w-96 text-indigo-300 text-sm">
         <h2 className="text-3xl font-semibold text-white text-center mb-3">
@@ -24,6 +35,8 @@ const Login = () => {
             <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-slate-700 ">
               <Person className="text-gray-500" />
               <input
+                onChange={(e) => setName(e.target.value)}
+                value={name}
                 className="bg-transparent outline-none text-gray-200 text-base"
                 type="text"
                 placeholder="Full Name"
@@ -36,6 +49,8 @@ const Login = () => {
           <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-slate-700 ">
             <Mail className="text-gray-500" />
             <input
+              onChange={(e) => setEmail(e.target.value)}
+              value={email}
               className="bg-transparent outline-none text-gray-200 text-base"
               type="email"
               placeholder="Email id"
@@ -47,13 +62,20 @@ const Login = () => {
           <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-slate-700 ">
             <ShildLock className="text-gray-500" />
             <input
+              onChange={(e) => setPassword(e.target.value)}
+              value={password}
               className="bg-transparent outline-none text-gray-200 text-base"
               type="password"
               placeholder="Password"
               required
             />
           </div>
-          <p className="mb-4 text-indigo-500 cursor-pointer">
+
+          {/* forget password */}
+          <p
+            onClick={() => navigate("/reset-password")}
+            className="mb-4 text-indigo-500 cursor-pointer"
+          >
             Forget password?
           </p>
 
