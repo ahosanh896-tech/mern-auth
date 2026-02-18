@@ -24,7 +24,7 @@ authRouter.post("/send-verify-otp", userAuth, sendVerifyOtp);
 authRouter.post("/verify-account", userAuth, verifyEmail);
 
 //Check if user is authenticated using the middleware
-authRouter.post("/is-auth", userAuth, isAuthenticated);
+authRouter.get("/is-auth", userAuth, isAuthenticated);
 
 //Send new OTP for reset Password
 authRouter.post("/send-reset-otp", sendResetOtp);
