@@ -3,6 +3,8 @@ import { AppContent } from "./AppContext";
 import axios from "axios";
 import { toast } from "react-toastify";
 
+axios.defaults.withCredentials = true;
+
 export const AppContextProvider = (props) => {
   // Backend base URL from .env file (Vite environment variable)
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
