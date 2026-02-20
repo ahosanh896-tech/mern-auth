@@ -7,8 +7,7 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const { userData, backendUrl, setUserData, setIsLoggedin } =
-    useContext(AppContent);
+  const { userData, setUserData, setIsLoggedin } = useContext(AppContent);
 
   const sendVerificationOtp = async () => {
     try {

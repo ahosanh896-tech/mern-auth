@@ -13,20 +13,6 @@ export const AppContextProvider = (props) => {
   // State to store logged-in user information
   const [userData, setUserData] = useState(false);
 
-  const getAuthState = async () => {
-    try {
-      const { data } = await api.get("/api/auth/is-auth");
-      if (data.success) {
-        setIsLoggedin(true);
-        getUserData();
-      }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message || error.message || "An error occurred",
-      );
-    }
-  };
-
   // For showing the username instead of developer if logged in
   const getUserData = async () => {
     try {
@@ -40,6 +26,19 @@ export const AppContextProvider = (props) => {
   };
 
   useEffect(() => {
+    const getAuthState = async () => {
+      try {
+        const { data } = await api.get("/api/auth/is-auth");
+        if (data.success) {
+          setIsLoggedin(true);
+          getUserData();
+        }
+      } catch (error) {
+        toast.error(
+          error.response?.data?.message || error.message || "An error occurred",
+        );
+      }
+    };
     getAuthState();
   }, []);
 
