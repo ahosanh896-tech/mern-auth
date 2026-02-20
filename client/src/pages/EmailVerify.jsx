@@ -1,4 +1,5 @@
 import React from "react";
+import { useEffect } from "react";
 import { AppLogo } from "../Icon.jsx";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
@@ -56,6 +57,12 @@ const EmailVerify = () => {
       toast.error(error.message);
     }
   };
+
+  useEffect(() => {
+    if (isLoggedin && userData?.isAccountVerified) {
+      navigate("/");
+    }
+  }, [isLoggedin, userData, navigate]);
 
   return (
     <div className="flex items-center justify-center min-h-screen  bg-gradient-to-br from-blue-200 to-purple-400">
