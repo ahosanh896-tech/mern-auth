@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { AppLogo, Person, Mail, ShildLock } from "../Icon";
 import { useNavigate } from "react-router-dom";
 import { AppContent } from "../context/AppContext.jsx";
-import axios from "axios";
+import api from "../api";
 import { toast } from "react-toastify";
 
 const Login = () => {
@@ -20,11 +20,9 @@ const Login = () => {
     try {
       e.preventDefault();
 
-      axios.defaults.withCredentials = true;
-
       //sign up branch
       if (state === "Sign Up") {
-        const { data } = await axios.post(backendUrl + "/api/auth/register", {
+        const { data } = await api.post("/api/auth/register", {
           name,
           email,
           password,
@@ -42,7 +40,7 @@ const Login = () => {
 
       // Login branch
       if (state === "Login") {
-        const { data } = await axios.post(backendUrl + "/api/auth/login", {
+        const { data } = await api.post("/api/auth/login", {
           email,
           password,
         });

@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { AppContent } from "./AppContext";
-import axios from "axios";
+import api from "../api";
 import { toast } from "react-toastify";
-
-axios.defaults.withCredentials = true;
 
 export const AppContextProvider = (props) => {
   // Backend base URL from .env file (Vite environment variable)
@@ -17,7 +15,7 @@ export const AppContextProvider = (props) => {
 
   const getAuthState = async () => {
     try {
-      const { data } = await axios.get(backendUrl + "/api/auth/is-auth");
+      const { data } = await api.get("/api/auth/is-auth");
       if (data.success) {
         setIsLoggedin(true);
         getUserData();
@@ -32,7 +30,7 @@ export const AppContextProvider = (props) => {
   // For showing the username instead of developer if logged in
   const getUserData = async () => {
     try {
-      const { data } = await axios.get(backendUrl + "/api/user/data");
+      const { data } = await api.get("/api/user/data");
       data.success ? setUserData(data.userData) : toast.error(data.message);
     } catch (error) {
       toast.error(

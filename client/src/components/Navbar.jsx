@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { AppLogo, ArrowIcon } from "../Icon.jsx";
 import { useNavigate } from "react-router-dom";
 import { AppContent } from "../context/AppContext.jsx";
-import axios from "axios";
+import api from "../api";
 import { toast } from "react-toastify";
 
 const Navbar = () => {
@@ -10,14 +10,20 @@ const Navbar = () => {
   const { userData, backendUrl, setUserData, setIsLoggedin } =
     useContext(AppContent);
 
+  const sendVerificationOtp = async () => {
+    try {
+      // API is already configured with withCredentials in api.js
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   const logout = async () => {
     try {
       //send cookies for knowing who logout
       // browser send Cookie: like token=abc123
 
-      axios.defaults.withCredentials = true;
-
-      const { data } = await axios.post(backendUrl + "/api/auth/logout");
+      const { data } = await api.post("/api/auth/logout");
       data.success && setIsLoggedin(false);
       data.success && setUserData(false);
 
