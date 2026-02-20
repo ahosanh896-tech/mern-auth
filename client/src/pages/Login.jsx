@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { AppLogo, Person, Mail, ShildLock } from "../Icon";
 import { useNavigate } from "react-router-dom";
 import { AppContent } from "../context/AppContext.jsx";
@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 const Login = () => {
   const navigate = useNavigate();
 
-  const { setIsLoggedin, getUserData } = useContext(AppContent);
+  const { setIsLoggedin, getUserData, isLoggedin } = useContext(AppContent);
 
   const [state, setState] = useState("Sign Up");
 
@@ -59,6 +59,13 @@ const Login = () => {
       );
     }
   };
+
+  // Redirect to home if user is already logged in
+  useEffect(() => {
+    if (isLoggedin) {
+      navigate("/");
+    }
+  }, [isLoggedin, navigate]);
 
   return (
     <div className="flex items-center justify-center min-h-screen px-6 sm:px-0 bg-gradient-to-br from-blue-200 to-purple-400">
