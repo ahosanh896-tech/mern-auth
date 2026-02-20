@@ -1,8 +1,13 @@
 import React from "react";
 import { AppLogo } from "../Icon.jsx";
 import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AppContent } from "../context/AppContext.jsx";
+import api from "../api";
+import { toast } from "react-toastify";
 
 const EmailVerify = () => {
+  const { isLoggedin, userData, getUserData } = useContext(AppContent);
   const navigate = useNavigate();
 
   const inputRefs = React.useRef([]);
@@ -32,6 +37,26 @@ const EmailVerify = () => {
     });
   };
 
+  // Handle form submission to verify OTP
+  const onSubmitHandler = async (e) => {
+    try {
+      e.preventDefault();
+      const otpArray = inputRefs.current.map((e) => e.value);
+      const otp = otpArray.join("");
+
+      const { data } = await api.post("/api/auth/verify-account", { otp });
+      if (data.success) {
+        toast.success(data.message);
+        getUserData();
+        navigate("/");
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen  bg-gradient-to-br from-blue-200 to-purple-400">
       <AppLogo
@@ -39,7 +64,10 @@ const EmailVerify = () => {
         className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer "
       />
 
-      <form className="bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm">
+      <form
+        onSubmit={onSubmitHandler}
+        className="bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm"
+      >
         <h1 className="text-white text-2xl font-semibold text-center mb-4">
           Email Verify OTP
         </h1>
