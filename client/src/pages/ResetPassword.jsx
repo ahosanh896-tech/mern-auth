@@ -2,6 +2,8 @@ import React from "react";
 import { useState } from "react";
 import { AppLogo, Mail, ShildLock } from "../Icon.jsx";
 import { useNavigate } from "react-router-dom";
+import api from "../api";
+import { toast } from "react-toastify";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -37,6 +39,18 @@ const ResetPassword = () => {
       }
     });
   };
+  //
+  const onSubmitEmail = async (e) => {
+    e.preventDefault();
+    // API call to send reset password link to email
+    try {
+      const { data } = await api.post("/api/auth/send-reset-otp", { email });
+      data.success ? toast.success(data.message) : toast.error(data.message);
+      data.success && setIsEmailSent(true);
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen  bg-gradient-to-br from-blue-200 to-purple-400">
@@ -46,7 +60,10 @@ const ResetPassword = () => {
       />
       {/* enter email id to send reset password link */}
       {!isEmailSent && (
-        <form className="bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm">
+        <form
+          onSubmit={onSubmitEmail}
+          className="bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm"
+        >
           <h1 className="text-white text-2xl font-semibold text-center mb-4">
             Reset password
           </h1>
