@@ -60,13 +60,6 @@ const Login = () => {
     }
   };
 
-  // Redirect to home if user is already logged in
-  useEffect(() => {
-    if (isLoggedin) {
-      navigate("/");
-    }
-  }, [isLoggedin, navigate]);
-
   return (
     <div className="flex items-center justify-center min-h-screen px-6 sm:px-0 bg-gradient-to-br from-blue-200 to-purple-400">
       {/* app logo */}
